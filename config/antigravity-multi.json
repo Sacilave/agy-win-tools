@@ -1,0 +1,17 @@
+{
+  "_guide": "Edit via Open-Settings.bat (visual UI) or directly in this file. Total windows = (launchPrimary ? 1 : 0) + secondaryCount.",
+  "uiLanguage": "zh",
+  "launchMode": "auto",
+  "launchPrimary": true,
+  "secondaryCount": 1,
+  "profilePrefix": "Account",
+  "profileStartIndex": 2,
+  "secondaryProfiles": [],
+  "profilesRoot": "",
+  "customProxyLauncherPath": "",
+  "customExePath": "",
+  "expectedProxyPort": 0,
+  "noCredentialBypass": false,
+  "skipProxyPortCheck": false,
+  "autoRegionUnlock": true
+}

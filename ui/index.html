@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="agy-token" content="__AGY_SESSION_TOKEN__" />
+  <title>Antigravity Win Tools</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --font: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      --mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1b2436;
+      --border: #232f42;
+      --border-strong: #334155;
+      --text: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.3);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-size: 15px;
+    }
+    @media (min-width: 1800px) {
+      html { font-size: 17px; }
+    }
+    @media (min-width: 2400px) {
+      html { font-size: 19px; }
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .dot.live { background: #22c55e; }
+    .dot.offline { background: #f59e0b; }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.15rem;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 1.15rem 1.2rem 5.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .banner {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 12.5px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .banner.show { display: flex; }
+
+    /* Compact Status Strip */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .status-details {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .status-details.open { display: flex; }
+    .status-detail-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .status-detail-key {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      min-width: 72px;
+    }
+    .status-detail-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      word-break: break-all;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-body {
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+
+    /* Setting Row */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      min-height: 2.3rem;
+    }
+    .setting-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 -1.15rem;
+    }
+
+    /* Info Tooltip Button */
+    .info-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .info-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      transition: all 0.15s ease;
+    }
+    .info-btn:hover, .info-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      outline: none;
+    }
+    .info-popover {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%) translateY(4px);
+      width: 240px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.15s ease;
+      z-index: 50;
+      text-align: left;
+    }
+    .info-tip:hover .info-popover,
+    .info-tip:focus-within .info-popover {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Segmented Control for Launch Mode */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.5rem 0.6rem;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Collapsible Disclosure */
+    .disclosure-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 9px 16px;
+      border-top: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .disclosure-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .disclosure-btn.standalone {
+      border-top: none;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .disclosure-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .chevron {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.2s ease;
+      color: var(--text-muted);
+    }
+    .disclosure-btn[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+    .disclosure-panel {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-direction: column;
+      gap: 14px;
+    }
+    .disclosure-panel.open { display: flex; }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+    .label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .input-group {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    input[type="text"], input[type="number"] {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"].mono { font-family: var(--mono); font-size: 12px; }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-subtle); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-success {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+      border-color: #15803d;
+    }
+    .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.82rem; }
+    .btn-icon {
+      padding: 5px;
+      width: 28px;
+      height: 28px;
+    }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-subtle); color: var(--text); }
+
+    /* Pills & Chips */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .pill.err { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .pill.info { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      max-width: 100%;
+    }
+    .chip-btn:hover, .chip-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .chip-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 280px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider:before { transform: translateX(18px); }
+
+    /* Stepper */
+    .stepper-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .stepper button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stepper button:hover { background: var(--border); }
+    .stepper input {
+      width: 44px;
+      text-align: center;
+      border: none;
+      border-radius: 0;
+      padding: 4px 2px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .stepper input:focus { box-shadow: none; }
+
+    /* Preview Strip */
+    .preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      font-size: 12px;
+    }
+
+    /* Tags Input */
+    .tag-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 5px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      align-items: center;
+      min-height: 36px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tag button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .tag-input {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 3px !important;
+      min-width: 120px;
+      flex: 1;
+    }
+
+    /* Tool Actions & Result */
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tool-result {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      word-break: break-all;
+      display: none;
+    }
+    .tool-result.show { display: block; }
+
+    /* Logs */
+    .log-view {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 0;
+    }
+
+    /* Bottom Action Bar */
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 30;
+    }
+    .footer-inner {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .dirty-indicator {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .dirty-indicator.unsaved { color: var(--warn); font-weight: 600; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 62px;
+      right: 18px;
+      z-index: 60;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: 340px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.ok { background: #15803d; }
+    .toast.err { background: #b91c1c; }
+    .toast.warn { background: #b45309; }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: none;
+    }
+    .badge-dot.show { display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <!-- Compact Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span id="connDot" class="dot" title="Status"></span>
+        <span class="brand-title">Antigravity Win Tools</span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="zh" type="button">中</button>
+          <button class="lang-btn" data-lang="ru" type="button">RU</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <button id="themeBtn" class="btn btn-sm" type="button" title="Theme" aria-label="Theme">☀ / ☾</button>
+        <button id="refreshBtn" class="btn btn-sm live-only" type="button" data-i18n="btnRefresh">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Offline fallback banner -->
+    <div id="offlineBanner" class="banner">
+      <span data-i18n="offlineBanner">Offline JSON mode.</span>
+      <div style="display:flex;gap:6px;">
+        <button id="importJsonBtn" class="btn btn-sm" type="button" data-i18n="btnImportJson">Import</button>
+        <button id="exportJsonBtn" class="btn btn-sm btn-primary" type="button" data-i18n="btnExportJson">Export</button>
+        <input id="importJsonInput" type="file" accept=".json" style="display:none" />
+      </div>
+    </div>
+
+    <!-- Compact Status Bar (click info icon to expand full paths/DLL) -->
+    <section class="status-bar live-only" id="statusStrip">
+      <div class="status-pills">
+        <span id="statRunningPill" class="pill">-</span>
+        <span id="statProxyPill" class="pill">-</span>
+        <span id="statAppPill" class="pill info">-</span>
+      </div>
+      <button id="toggleStatusDetailsBtn" class="btn btn-ghost btn-sm" type="button" aria-expanded="false">
+        <span data-i18n="btnDetails">Details</span> ▾
+      </button>
+
+      <div id="statusDetails" class="status-details">
+        <div class="status-detail-row">
+          <span class="status-detail-key" data-i18n="statTargetApp">Target</span>
+          <span id="statAppPath" class="status-detail-val">-</span>
+        </div>
+        <div class="status-detail-row">
+          <span class="status-detail-key" data-i18n="statRunning">Running</span>
+          <span id="statRunningMeta" class="status-detail-val">-</span>
+        </div>
+        <div class="status-detail-row">
+          <span class="status-detail-key" data-i18n="statProxy">Proxy</span>
+          <span id="statProxyMeta" class="status-detail-val">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 1: Multi-Instance (Core everyday controls) -->
+    <section class="card">
+      <div class="card-body">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="secMultiTitle">Multi-Instance</h2>
+          <span id="totalWindowsBadge" class="hint"></span>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <span data-i18n="lblSecondaryCount">Secondary Windows</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="tipSecondaryCount">Number of isolated secondary account windows to open.</span>
+            </span>
+          </div>
+          <div class="stepper-wrap">
+            <div class="stepper">
+              <button id="decCountBtn" type="button" aria-label="Decrease">−</button>
+              <input id="secondaryCount" type="number" min="0" max="50" value="1" />
+              <button id="incCountBtn" type="button" aria-label="Increase">+</button>
+            </div>
+            <div class="chips">
+              <button type="button" class="chip-btn preset-count" data-count="0">0</button>
+              <button type="button" class="chip-btn preset-count" data-count="1">1</button>
+              <button type="button" class="chip-btn preset-count" data-count="2">2</button>
+              <button type="button" class="chip-btn preset-count" data-count="3">3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <span data-i18n="lblLaunchPrimary">Launch Primary Window</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="hintLaunchPrimary">Open your default main account window alongside isolated secondary windows.</span>
+            </span>
+          </div>
+          <label class="switch">
+            <input id="launchPrimary" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="preview-strip">
+          <span class="hint" data-i18n="lblPreview">Launch:</span>
+          <div id="launchPreviewChips" class="chips"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible: Profile naming & folder -->
+      <button type="button" class="disclosure-btn" data-target="profileMorePanel" aria-expanded="false">
+        <span class="disclosure-left">
+          <span data-i18n="moreProfiles">Profile names & storage folder</span>
+          <span id="profileCustomDot" class="badge-dot"></span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div id="profileMorePanel" class="disclosure-panel">
+        <div class="field">
+          <div class="label">
+            <span data-i18n="lblCustomProfiles">Custom Profile Names</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="hintCustomProfiles">Remaining slots auto-fill using Prefix + Start Index.</span>
+            </span>
+          </div>
+          <div class="tag-box" id="profileTagBox">
+            <input id="profileTagInput" class="tag-input" type="text" data-i18n-placeholder="phAddProfile" placeholder="Type name and press Enter..." />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="profilePrefix" data-i18n="lblProfilePrefix">Auto-Naming Prefix</label>
+            <input id="profilePrefix" type="text" value="Account" />
+          </div>
+          <div class="field">
+            <label class="label" for="profileStartIndex" data-i18n="lblProfileStartIdx">Start Index</label>
+            <input id="profileStartIndex" type="number" min="1" max="999" value="2" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="profilesRoot" data-i18n="lblProfilesRoot">Profiles Root Folder</label>
+          <div class="input-group">
+            <input id="profilesRoot" class="mono" type="text" data-i18n-placeholder="phProfilesRoot" placeholder="Default: %LOCALAPPDATA%\Antigravity_Profiles" />
+            <button id="browseFolderBtn" class="btn live-only" type="button" data-i18n="btnBrowse">Browse</button>
+            <button id="openProfilesBtn" class="btn live-only" type="button" data-i18n="btnOpenFolder">Open</button>
+          </div>
+          <div class="hint" id="defaultProfilesHint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 2: Launch Mode & Region Unlock -->
+    <section class="card">
+      <div class="card-body">
+        <div class="section-head">
+          <div class="setting-label" style="font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;">
+            <span data-i18n="secAppTitle">Launch Mode & Unlock</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="tipLaunchModes">Auto: uses proxy launcher if found, else standard. Proxy: strict Fail-Closed proxy. Standard: direct .exe launch.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="segmented" id="modeGrid" role="radiogroup">
+          <button type="button" class="seg-btn" data-mode="auto" data-i18n="modeAutoTitle">Smart Auto</button>
+          <button type="button" class="seg-btn" data-mode="proxy" data-i18n="modeProxyTitle">Proxy App</button>
+          <button type="button" class="seg-btn" data-mode="standard" data-i18n="modeStandardTitle">Standard</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-row">
+          <div class="setting-label">
+            <span data-i18n="lblAutoRegionUnlock">Region Unlock</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="hintAutoRegionUnlock">Toggle to immediately unlock or restore language_server.exe (with automatic .hakimi.bak backup and post-update self-healing).</span>
+            </span>
+            <button id="regionStatusPill" class="pill live-only" type="button" style="display:none;cursor:pointer;" title="Click for details">-</button>
+          </div>
+          <label class="switch">
+            <input id="autoRegionUnlock" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="regionResultBox" class="tool-result"></div>
+      </div>
+
+      <!-- Collapsible: Custom Paths -->
+      <button type="button" class="disclosure-btn" data-target="pathsMorePanel" aria-expanded="false">
+        <span class="disclosure-left">
+          <span data-i18n="morePaths">Custom application paths</span>
+          <span id="pathsCustomDot" class="badge-dot"></span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div id="pathsMorePanel" class="disclosure-panel">
+        <div class="field" id="proxyLauncherField">
+          <div class="label">
+            <span data-i18n="lblProxyLauncher">Proxy Launcher (.lnk / .exe / .bat)</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="hintProxyLauncher">Select Antigravity (Proxy).lnk, AntigravityLauncher.exe, or any custom proxied app.</span>
+            </span>
+          </div>
+          <div class="input-group">
+            <input id="customProxyLauncherPath" class="mono" type="text" data-i18n-placeholder="phAutoDetectLauncher" placeholder="Auto-detect" />
+            <button id="browseLauncherBtn" class="btn live-only" type="button" data-i18n="btnBrowse">Browse</button>
+            <button id="clearLauncherBtn" class="btn btn-ghost" type="button" data-i18n="btnClear">Clear</button>
+          </div>
+          <div id="detectedLaunchersWrap" class="chips" style="display:none;"></div>
+        </div>
+
+        <div class="field">
+          <div class="label">
+            <span data-i18n="lblCustomExe">Antigravity Executable (.exe)</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="hintCustomExe">Optional override for Antigravity.exe.</span>
+            </span>
+          </div>
+          <div class="input-group">
+            <input id="customExePath" class="mono" type="text" data-i18n-placeholder="phAutoDetectExe" placeholder="Auto-detect" />
+            <button id="browseExeBtn" class="btn live-only" type="button" data-i18n="btnBrowse">Browse</button>
+            <button id="clearExeBtn" class="btn btn-ghost" type="button" data-i18n="btnClear">Clear</button>
+          </div>
+          <div id="detectedExesWrap" class="chips" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 3: Advanced & Utilities (Collapsed by default) -->
+    <section class="card">
+      <button type="button" class="disclosure-btn standalone" data-target="advancedPanel" aria-expanded="false">
+        <span class="disclosure-left">
+          <span data-i18n="secAdvancedTitle">Advanced, Shortcuts & Logs</span>
+          <span id="advancedCustomDot" class="badge-dot"></span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div id="advancedPanel" class="disclosure-panel">
+        <div class="field-row">
+          <div class="field">
+            <div class="label">
+              <span data-i18n="lblProxyPort">Proxy Port (0 = Auto)</span>
+              <span class="info-tip">
+                <button type="button" class="info-btn" aria-label="Info">?</button>
+                <span class="info-popover" data-i18n="hintProxyPort">TCP reachability check before launch. Set 0 to auto-read from proxy config.</span>
+              </span>
+            </div>
+            <input id="expectedProxyPort" type="number" min="0" max="65535" value="0" />
+          </div>
+
+          <div class="setting-row" style="align-self:end;padding:4px 0;">
+            <span class="label" data-i18n="lblSkipPortCheck">Skip Port Check</span>
+            <label class="switch">
+              <input id="skipProxyPortCheck" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="label">
+            <span data-i18n="lblNoCredBypass">Disable Credential Isolation</span>
+            <span class="info-tip">
+              <button type="button" class="info-btn" aria-label="Info">?</button>
+              <span class="info-popover" data-i18n="hintNoCredBypass">Keep OFF for full multi-account isolation. Turn ON only if OAuth browser callback fails.</span>
+            </span>
+          </div>
+          <label class="switch">
+            <input id="noCredentialBypass" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="live-only" style="display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px solid var(--border);">
+          <div class="tool-actions">
+            <button id="createLauncherLnkBtn" class="btn btn-sm" type="button" data-i18n="btnCreateLaunchLnk">Desktop Launch Shortcut</button>
+            <button id="createSettingsLnkBtn" class="btn btn-sm" type="button" data-i18n="btnCreateSettingsLnk">Desktop Settings Shortcut</button>
+            <button id="openConfigDirBtn" class="btn btn-sm" type="button" data-i18n="btnOpenConfigDir">Config Folder</button>
+            <button id="toggleLogsBtn" class="btn btn-sm" type="button" data-i18n="btnShowLogs">View Logs</button>
+          </div>
+
+          <div id="logsContainer" style="display:none;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span id="logPathLabel" class="hint mono"></span>
+              <button id="refreshLogsBtn" class="btn btn-sm" type="button" data-i18n="btnRefresh">Refresh</button>
+            </div>
+            <pre id="logView" class="log-view"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <footer class="footer-bar">
+    <div class="footer-inner">
+      <div id="dirtyIndicator" class="dirty-indicator" data-i18n="stateSynced">Saved</div>
+      <div style="display:flex;gap:8px;">
+        <button id="saveBtn" class="btn" type="button" data-i18n="btnSave">Save</button>
+        <button id="saveLaunchBtn" class="btn btn-success live-only" type="button" data-i18n="btnSaveLaunch">Save & Launch</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const TOKEN = (document.querySelector('meta[name="agy-token"]')?.content || "").trim();
+      const PLACEHOLDER_TOKEN = "__AGY_" + "SESSION_TOKEN__";
+      const IS_LIVE = TOKEN.length > 0 && TOKEN !== PLACEHOLDER_TOKEN && location.protocol.startsWith("http");
+
+      const I18N = {
+        zh: {
+          offlineBanner: "离线模式：仅可导入/导出 JSON，完整功能请双击 Open-Settings.bat。",
+          btnImportJson: "导入",
+          btnExportJson: "导出",
+          btnRefresh: "刷新",
+          btnBrowse: "浏览",
+          btnClear: "清空",
+          btnOpenFolder: "打开",
+          btnDetails: "详情",
+          btnTools: "工具 ▾",
+          btnSave: "保存",
+          btnSaveLaunch: "保存并启动",
+          statTargetApp: "目标应用",
+          statRunning: "运行状态",
+          statProxy: "代理状态",
+          secMultiTitle: "多开窗口",
+          lblSecondaryCount: "隔离小号数量",
+          tipSecondaryCount: "每次启动时额外打开的独立账号窗口数量。",
+          lblLaunchPrimary: "同时启动主账号窗口",
+          hintLaunchPrimary: "开启后会连同默认主账号窗口一起启动；关闭则仅启动隔离小号。",
+          lblPreview: "预计启动：",
+          primaryBadge: "主窗口",
+          nothingToLaunch: "未启用任何窗口",
+          totalWindowsFmt: "共 {n} 个窗口",
+          moreProfiles: "自定义名称与数据目录",
+          lblCustomProfiles: "自定义小号名称",
+          phAddProfile: "输入名称后按回车添加...",
+          hintCustomProfiles: "名称少于小号数量时，剩余窗口自动按“前缀 + 起始编号”命名。",
+          lblProfilePrefix: "自动命名前缀",
+          lblProfileStartIdx: "起始编号",
+          lblProfilesRoot: "隔离数据根目录",
+          phProfilesRoot: "留空使用默认目录",
+          defaultPathFmt: "默认：{path}",
+          secAppTitle: "启动方式与地区解锁",
+          tipLaunchModes: "智能自动：有代理启动器则走代理，否则直连。代理应用：严格防裸连。标准直连：直接打开主程序。",
+          modeAutoTitle: "智能自动",
+          modeProxyTitle: "代理应用",
+          modeStandardTitle: "标准直连",
+          lblAutoRegionUnlock: "地区解锁",
+          hintAutoRegionUnlock: "开启立即修补 language_server.exe（自动备份 .hakimi.bak 并在更新后自愈）；关闭立即还原原版。",
+          toastRegionOn: "地区解锁已开启",
+          toastRegionOff: "地区解锁已关闭并还原原版",
+          toastRegionOffNoBak: "地区解锁已关闭",
+          toastRegionInUse: "请先关闭运行中的 Antigravity 后再切换地区解锁",
+          btnCheckStatus: "检测状态",
+          btnUnlockNow: "立即解锁",
+          btnRestoreBackup: "还原备份",
+          morePaths: "自定义程序路径",
+          lblProxyLauncher: "代理启动器路径 (.lnk / .exe / .bat)",
+          phAutoDetectLauncher: "留空自动检测",
+          hintProxyLauncher: "可选择 Antigravity (代理).lnk、AntigravityLauncher.exe 或自定义代理封装应用。",
+          lblCustomExe: "Antigravity 主程序 (.exe)",
+          phAutoDetectExe: "留空自动检测",
+          hintCustomExe: "可选覆盖：标准模式下直接运行，代理模式下用于定位 DLL 与地区解锁。",
+          detectedLaunchersLabel: "已检测：",
+          detectedExesLabel: "已检测：",
+          secAdvancedTitle: "高级选项、快捷方式与日志",
+          lblProxyPort: "代理端口探活 (0=自动)",
+          hintProxyPort: "启动前检查本地代理 TCP 端口是否监听，设为 0 自动读取代理配置。",
+          lblSkipPortCheck: "跳过代理端口检查",
+          lblNoCredBypass: "禁用凭据隔离",
+          hintNoCredBypass: "默认关闭以保持多账号登录完全独立；仅在 OAuth 浏览器回调异常时开启。",
+          btnCreateLaunchLnk: "桌面多开快捷方式",
+          btnCreateSettingsLnk: "桌面设置快捷方式",
+          btnOpenConfigDir: "配置目录",
+          btnShowLogs: "查看日志",
+          btnHideLogs: "隐藏日志",
+          stateSynced: "已保存",
+          stateUnsaved: "有未保存更改",
+          toastSaved: "配置已保存",
+          toastLaunched: "已触发多开启动...",
+          toastLnkCreated: "快捷方式已创建：{path}",
+          toastExported: "已导出 antigravity-multi.json",
+          toastImported: "已导入配置",
+          toastError: "操作失败：{msg}",
+          statusNotFound: "未检测到应用",
+          statusRunningPillFmt: "运行中 {n}",
+          statusPrimaryOn: "主窗口运行中",
+          statusPrimaryOff: "主窗口未运行",
+          statusSecRunningFmt: "小号 {run}/{total}",
+          statusProxyOk: "代理就绪",
+          statusProxyOff: "代理未监听",
+          statusProxyNone: "无代理端口",
+          statusDllFound: "DLL: {dll}",
+          statusDllNone: "无代理 DLL",
+          ruAlreadyPatched: "已解锁",
+          ruReady: "未解锁",
+          ruPatched: "解锁成功",
+          ruRestored: "已还原",
+          ruInUse: "文件被占用",
+          ruNotFound: "未找到文件",
+          ruError: "检测异常",
+          logEmpty: "暂无日志。"
+        },
+        ru: {
+          offlineBanner: "Автономный режим JSON. Для полного функционала откройте Open-Settings.bat.",
+          btnImportJson: "Импорт",
+          btnExportJson: "Экспорт",
+          btnRefresh: "Обновить",
+          btnBrowse: "Обзор",
+          btnClear: "Очистить",
+          btnOpenFolder: "Открыть",
+          btnDetails: "Детали",
+          btnTools: "Инструменты ▾",
+          btnSave: "Сохранить",
+          btnSaveLaunch: "Сохранить и запустить",
+          statTargetApp: "Приложение",
+          statRunning: "Запущено",
+          statProxy: "Прокси",
+          secMultiTitle: "Мультиокно",
+          lblSecondaryCount: "Дополнительные окна",
+          tipSecondaryCount: "Количество изолированных окон для дополнительных аккаунтов.",
+          lblLaunchPrimary: "Запускать основное окно",
+          hintLaunchPrimary: "Открывать основной профиль вместе с дополнительными окнами.",
+          lblPreview: "Запуск:",
+          primaryBadge: "Основное",
+          nothingToLaunch: "Окна не выбраны",
+          totalWindowsFmt: "Всего: {n}",
+          moreProfiles: "Имена профилей и папка данных",
+          lblCustomProfiles: "Свои имена профилей",
+          phAddProfile: "Введите имя и нажмите Enter...",
+          hintCustomProfiles: "Остальные окна создадутся по шаблону Префикс + Номер.",
+          lblProfilePrefix: "Префикс",
+          lblProfileStartIdx: "Начальный номер",
+          lblProfilesRoot: "Папка профилей",
+          phProfilesRoot: "По умолчанию",
+          defaultPathFmt: "По умолчанию: {path}",
+          secAppTitle: "Режим запуска и регион",
+          tipLaunchModes: "Авто: прокси-лаунчер если найден, иначе стандартный. Прокси: строго с Fail-Closed. Стандартный: прямой запуск .exe.",
+          modeAutoTitle: "Умный авто",
+          modeProxyTitle: "Прокси",
+          modeStandardTitle: "Стандартный",
+          lblAutoRegionUnlock: "Разблокировка региона",
+          hintAutoRegionUnlock: "Включение сразу патчит language_server.exe (с бэкапом .hakimi.bak); выключение восстанавливает оригинал.",
+          toastRegionOn: "Разблокировка региона включена",
+          toastRegionOff: "Разблокировка отключена, оригинал восстановлен",
+          toastRegionOffNoBak: "Разблокировка региона отключена",
+          toastRegionInUse: "Закройте Antigravity перед переключением разблокировки",
+          btnCheckStatus: "Проверить",
+          btnUnlockNow: "Разблокировать",
+          btnRestoreBackup: "Восстановить",
+          morePaths: "Пользовательские пути",
+          lblProxyLauncher: "Прокси-лаунчер (.lnk / .exe / .bat)",
+          phAutoDetectLauncher: "Автоопределение",
+          hintProxyLauncher: "Выберите ярлык прокси-лаунчера или кастомное приложение.",
+          lblCustomExe: "Файл Antigravity (.exe)",
+          phAutoDetectExe: "Автоопределение",
+          hintCustomExe: "Необязательное переопределение пути к Antigravity.exe.",
+          detectedLaunchersLabel: "Найдено:",
+          detectedExesLabel: "Найдено:",
+          secAdvancedTitle: "Дополнительно, ярлыки и логи",
+          lblProxyPort: "Порт прокси (0=авто)",
+          hintProxyPort: "Проверка TCP-порта перед запуском. 0 — авточтение из конфига.",
+          lblSkipPortCheck: "Пропустить проверку порта",
+          lblNoCredBypass: "Отключить изоляцию ключей",
+          hintNoCredBypass: "Держите выключенным для изоляции аккаунтов. Включайте только при сбое OAuth.",
+          btnCreateLaunchLnk: "Ярлык запуска",
+          btnCreateSettingsLnk: "Ярлык настроек",
+          btnOpenConfigDir: "Папка конфига",
+          btnShowLogs: "Логи",
+          btnHideLogs: "Скрыть логи",
+          stateSynced: "Сохранено",
+          stateUnsaved: "Не сохранено",
+          toastSaved: "Сохранено",
+          toastLaunched: "Запуск инициирован...",
+          toastLnkCreated: "Ярлык создан: {path}",
+          toastExported: "Экспортирован antigravity-multi.json",
+          toastImported: "Конфигурация импортирована",
+          toastError: "Ошибка: {msg}",
+          statusNotFound: "Не найдено",
+          statusRunningPillFmt: "Окон: {n}",
+          statusPrimaryOn: "Основное запущено",
+          statusPrimaryOff: "Основное выкл",
+          statusSecRunningFmt: "Доп: {run}/{total}",
+          statusProxyOk: "Прокси ОК",
+          statusProxyOff: "Прокси выкл",
+          statusProxyNone: "Нет порта",
+          statusDllFound: "DLL: {dll}",
+          statusDllNone: "Нет DLL",
+          ruAlreadyPatched: "Разблокировано",
+          ruReady: "Не разблокировано",
+          ruPatched: "Готово",
+          ruRestored: "Восстановлено",
+          ruInUse: "Файл занят",
+          ruNotFound: "Не найден",
+          ruError: "Ошибка",
+          logEmpty: "Журнал пуст."
+        },
+        en: {
+          offlineBanner: "Offline JSON mode. Run Open-Settings.bat for full live features.",
+          btnImportJson: "Import",
+          btnExportJson: "Export",
+          btnRefresh: "Refresh",
+          btnBrowse: "Browse",
+          btnClear: "Clear",
+          btnOpenFolder: "Open",
+          btnDetails: "Details",
+          btnTools: "Tools ▾",
+          btnSave: "Save",
+          btnSaveLaunch: "Save & Launch",
+          statTargetApp: "Target",
+          statRunning: "Running",
+          statProxy: "Proxy",
+          secMultiTitle: "Multi-Instance",
+          lblSecondaryCount: "Secondary Windows",
+          tipSecondaryCount: "Number of isolated secondary account windows to open.",
+          lblLaunchPrimary: "Launch Primary Window",
+          hintLaunchPrimary: "Launch your default main account window alongside secondary profiles.",
+          lblPreview: "Launch:",
+          primaryBadge: "Primary",
+          nothingToLaunch: "No windows enabled",
+          totalWindowsFmt: "{n} window(s)",
+          moreProfiles: "Profile names & storage folder",
+          lblCustomProfiles: "Custom Profile Names",
+          phAddProfile: "Type name and press Enter...",
+          hintCustomProfiles: "Remaining slots auto-fill with Prefix + Start Index.",
+          lblProfilePrefix: "Auto-Naming Prefix",
+          lblProfileStartIdx: "Start Index",
+          lblProfilesRoot: "Profiles Root Folder",
+          phProfilesRoot: "Leave empty for default",
+          defaultPathFmt: "Default: {path}",
+          secAppTitle: "Launch Mode & Unlock",
+          tipLaunchModes: "Auto: uses proxy launcher if detected, else standard. Proxy: strict Fail-Closed proxy. Standard: direct .exe launch.",
+          modeAutoTitle: "Smart Auto",
+          modeProxyTitle: "Proxy App",
+          modeStandardTitle: "Standard",
+          lblAutoRegionUnlock: "Region Unlock",
+          hintAutoRegionUnlock: "Toggle ON to immediately patch language_server.exe (with .hakimi.bak backup & update self-healing); toggle OFF to restore original.",
+          toastRegionOn: "Region unlock enabled",
+          toastRegionOff: "Region unlock disabled & original restored",
+          toastRegionOffNoBak: "Region unlock disabled",
+          toastRegionInUse: "Please close running Antigravity windows before toggling region unlock",
+          btnCheckStatus: "Check Status",
+          btnUnlockNow: "Unlock Now",
+          btnRestoreBackup: "Restore Backup",
+          morePaths: "Custom application paths",
+          lblProxyLauncher: "Proxy Launcher (.lnk / .exe / .bat)",
+          phAutoDetectLauncher: "Auto-detect",
+          hintProxyLauncher: "Select Antigravity (Proxy).lnk, AntigravityLauncher.exe, or a custom proxied app.",
+          lblCustomExe: "Antigravity Executable (.exe)",
+          phAutoDetectExe: "Auto-detect",
+          hintCustomExe: "Optional override for Antigravity.exe.",
+          detectedLaunchersLabel: "Detected:",
+          detectedExesLabel: "Detected:",
+          secAdvancedTitle: "Advanced, Shortcuts & Logs",
+          lblProxyPort: "Proxy Port (0 = Auto)",
+          hintProxyPort: "TCP reachability check before launch. Set 0 to auto-read from proxy config.",
+          lblSkipPortCheck: "Skip Port Check",
+          lblNoCredBypass: "Disable Credential Isolation",
+          hintNoCredBypass: "Keep OFF for full multi-account isolation. Turn ON only if OAuth callback fails.",
+          btnCreateLaunchLnk: "Desktop Launch Shortcut",
+          btnCreateSettingsLnk: "Desktop Settings Shortcut",
+          btnOpenConfigDir: "Config Folder",
+          btnShowLogs: "View Logs",
+          btnHideLogs: "Hide Logs",
+          stateSynced: "Saved",
+          stateUnsaved: "Unsaved changes",
+          toastSaved: "Settings saved",
+          toastLaunched: "Launch triggered...",
+          toastLnkCreated: "Shortcut created: {path}",
+          toastExported: "Exported antigravity-multi.json",
+          toastImported: "Configuration imported",
+          toastError: "Error: {msg}",
+          statusNotFound: "Not found",
+          statusRunningPillFmt: "Running {n}",
+          statusPrimaryOn: "Primary on",
+          statusPrimaryOff: "Primary off",
+          statusSecRunningFmt: "Secondary {run}/{total}",
+          statusProxyOk: "Proxy OK",
+          statusProxyOff: "Proxy offline",
+          statusProxyNone: "No proxy port",
+          statusDllFound: "DLL: {dll}",
+          statusDllNone: "No proxy DLL",
+          ruAlreadyPatched: "Unlocked",
+          ruReady: "Not unlocked",
+          ruPatched: "Unlocked",
+          ruRestored: "Restored",
+          ruInUse: "In use",
+          ruNotFound: "Not found",
+          ruError: "Error",
+          logEmpty: "No logs yet."
+        }
+      };
+
+      const state = {
+        lang: localStorage.getItem("agy_lang") || "zh",
+        dirty: false,
+        customProfiles: [],
+        launchMode: "auto",
+        serverState: null,
+        logsVisible: false
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const t = (key, vars = {}) => {
+        const dict = I18N[state.lang] || I18N.zh;
+        let str = dict[key] ?? I18N.en[key] ?? key;
+        for (const [k, v] of Object.entries(vars)) {
+          str = str.replace(`{${k}}`, String(v));
+        }
+        return str;
+      };
+
+      let toastTimer = null;
+      function showToast(msg, type = "") {
+        const el = $("toast");
+        el.textContent = msg;
+        el.className = "toast show" + (type ? " " + type : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      async function api(method, path, body = null) {
+        const opts = {
+          method,
+          headers: { "X-Agy-Token": TOKEN }
+        };
+        if (body !== null) {
+          opts.headers["Content-Type"] = "application/json";
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(path, opts);
+        const data = await res.json().catch(() => ({ ok: false, error: "Invalid JSON response" }));
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || data.message || `HTTP ${res.status}`);
+        }
+        return data;
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("agy_theme", theme);
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem("agy_theme");
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      }
+
+      function updateCustomDots() {
+        const hasProfileCustom = state.customProfiles.length > 0 ||
+          ($("profilePrefix").value.trim() && $("profilePrefix").value.trim() !== "Account") ||
+          (parseInt($("profileStartIndex").value, 10) || 2) !== 2 ||
+          $("profilesRoot").value.trim().length > 0;
+        $("profileCustomDot").classList.toggle("show", hasProfileCustom);
+
+        const hasPathsCustom = $("customProxyLauncherPath").value.trim().length > 0 ||
+          $("customExePath").value.trim().length > 0;
+        $("pathsCustomDot").classList.toggle("show", hasPathsCustom);
+
+        const hasAdvCustom = (parseInt($("expectedProxyPort").value, 10) || 0) > 0 ||
+          $("skipProxyPortCheck").checked ||
+          $("noCredentialBypass").checked;
+        $("advancedCustomDot").classList.toggle("show", hasAdvCustom);
+      }
+
+      function applyLanguage(lang, markUnsaved = false) {
+        if (!I18N[lang]) lang = "zh";
+        state.lang = lang;
+        localStorage.setItem("agy_lang", lang);
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          el.placeholder = t(el.dataset.i18nPlaceholder);
+        });
+
+        $("toggleLogsBtn").textContent = state.logsVisible ? t("btnHideLogs") : t("btnShowLogs");
+        updateDirtyUI();
+        renderLaunchPreview();
+        if (state.serverState) renderLiveStatus(state.serverState);
+        if (markUnsaved) setDirty(true);
+      }
+
+      function setDirty(isDirty) {
+        state.dirty = isDirty;
+        updateDirtyUI();
+        updateCustomDots();
+      }
+
+      function updateDirtyUI() {
+        const el = $("dirtyIndicator");
+        el.textContent = state.dirty ? t("stateUnsaved") : t("stateSynced");
+        el.classList.toggle("unsaved", state.dirty);
+      }
+
+      function selectMode(mode, markUnsaved = true) {
+        if (!["auto", "proxy", "standard"].includes(mode)) mode = "auto";
+        state.launchMode = mode;
+        document.querySelectorAll(".seg-btn").forEach((c) => {
+          c.classList.toggle("active", c.dataset.mode === mode);
+        });
+        $("proxyLauncherField").style.opacity = mode === "standard" ? "0.5" : "1";
+        if (state.serverState) renderLiveStatus(state.serverState);
+        if (markUnsaved) setDirty(true);
+      }
+
+      function renderProfileTags() {
+        const box = $("profileTagBox");
+        const input = $("profileTagInput");
+        box.querySelectorAll(".tag").forEach((el) => el.remove());
+
+        state.customProfiles.forEach((name, idx) => {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = name;
+          const del = document.createElement("button");
+          del.type = "button";
+          del.textContent = "×";
+          del.setAttribute("aria-label", "Remove");
+          del.addEventListener("click", () => {
+            state.customProfiles.splice(idx, 1);
+            renderProfileTags();
+            renderLaunchPreview();
+            setDirty(true);
+          });
+          tag.appendChild(del);
+          box.insertBefore(tag, input);
+        });
+      }
+
+      function computeTargetProfiles() {
+        const count = Math.max(0, Math.min(50, parseInt($("secondaryCount").value, 10) || 0));
+        const prefix = ($("profilePrefix").value || "Account").trim() || "Account";
+        const startIdx = Math.max(1, parseInt($("profileStartIndex").value, 10) || 2);
+        const result = [];
+        for (const p of state.customProfiles) {
+          if (result.length >= count) break;
+          if (!result.includes(p)) result.push(p);
+        }
+        let idx = startIdx;
+        while (result.length < count) {
+          const cand = `${prefix}${idx}`;
+          if (!result.some((x) => x.toLowerCase() === cand.toLowerCase())) {
+            result.push(cand);
+          }
+          idx++;
+        }
+        return result;
+      }
+
+      function renderLaunchPreview() {
+        const wrap = $("launchPreviewChips");
+        wrap.innerHTML = "";
+        const launchPrimary = $("launchPrimary").checked;
+        const count = Math.max(0, Math.min(50, parseInt($("secondaryCount").value, 10) || 0));
+        const profiles = computeTargetProfiles();
+        const total = (launchPrimary ? 1 : 0) + profiles.length;
+
+        document.querySelectorAll(".preset-count").forEach((btn) => {
+          btn.classList.toggle("active", parseInt(btn.dataset.count, 10) === count);
+        });
+
+        $("totalWindowsBadge").textContent = total > 0 ? t("totalWindowsFmt", { n: total }) : "";
+
+        if (total === 0) {
+          const p = document.createElement("span");
+          p.className = "pill warn";
+          p.textContent = t("nothingToLaunch");
+          wrap.appendChild(p);
+          return;
+        }
+
+        if (launchPrimary) {
+          const p = document.createElement("span");
+          p.className = "pill info";
+          p.textContent = t("primaryBadge");
+          wrap.appendChild(p);
+        }
+        profiles.forEach((name) => {
+          const p = document.createElement("span");
+          p.className = "pill";
+          p.textContent = name;
+          wrap.appendChild(p);
+        });
+      }
+
+      function buildConfigPayload() {
+        return {
+          uiLanguage: state.lang,
+          launchMode: state.launchMode,
+          launchPrimary: $("launchPrimary").checked,
+          secondaryCount: Math.max(0, Math.min(50, parseInt($("secondaryCount").value, 10) || 0)),
+          profilePrefix: ($("profilePrefix").value || "Account").trim() || "Account",
+          profileStartIndex: Math.max(1, parseInt($("profileStartIndex").value, 10) || 2),
+          secondaryProfiles: [...state.customProfiles],
+          profilesRoot: $("profilesRoot").value.trim(),
+          customProxyLauncherPath: $("customProxyLauncherPath").value.trim(),
+          customExePath: $("customExePath").value.trim(),
+          expectedProxyPort: Math.max(0, Math.min(65535, parseInt($("expectedProxyPort").value, 10) || 0)),
+          noCredentialBypass: $("noCredentialBypass").checked,
+          skipProxyPortCheck: $("skipProxyPortCheck").checked,
+          autoRegionUnlock: $("autoRegionUnlock").checked
+        };
+      }
+
+      function populateForm(cfg) {
+        if (!cfg) return;
+        if (cfg.uiLanguage && I18N[cfg.uiLanguage]) {
+          state.lang = cfg.uiLanguage;
+        }
+        selectMode(cfg.launchMode || "auto", false);
+        $("launchPrimary").checked = cfg.launchPrimary !== false;
+        $("secondaryCount").value = cfg.secondaryCount === null || cfg.secondaryCount === undefined
+          ? (Array.isArray(cfg.secondaryProfiles) && cfg.secondaryProfiles.length > 0 ? cfg.secondaryProfiles.length : 1)
+          : cfg.secondaryCount;
+        $("profilePrefix").value = cfg.profilePrefix || "Account";
+        $("profileStartIndex").value = cfg.profileStartIndex || 2;
+        state.customProfiles = Array.isArray(cfg.secondaryProfiles) ? [...cfg.secondaryProfiles] : [];
+        $("profilesRoot").value = cfg.profilesRoot || "";
+        $("customProxyLauncherPath").value = cfg.customProxyLauncherPath || "";
+        $("customExePath").value = cfg.customExePath || "";
+        $("expectedProxyPort").value = cfg.expectedProxyPort || 0;
+        $("noCredentialBypass").checked = !!cfg.noCredentialBypass;
+        $("skipProxyPortCheck").checked = !!cfg.skipProxyPortCheck;
+        $("autoRegionUnlock").checked = cfg.autoRegionUnlock !== false;
+
+        renderProfileTags();
+        applyLanguage(state.lang, false);
+        setDirty(false);
+      }
+
+      function renderLiveStatus(data) {
+        if (!data) return;
+        const det = data.detected || {};
+        const rt = data.runtime || {};
+        const cfg = data.config || {};
+
+        if (data.defaultProfilesRoot) {
+          $("defaultProfilesHint").textContent = t("defaultPathFmt", { path: data.defaultProfilesRoot });
+        }
+
+        // Running pill
+        const runSec = (rt.runningProfiles || []).filter((p) => p.running).length;
+        const totalSec = (rt.runningProfiles || []).length;
+        const runningTotal = (rt.primaryRunning ? 1 : 0) + runSec;
+        $("statRunningPill").className = "pill " + (runningTotal > 0 ? "ok" : "");
+        $("statRunningPill").textContent = t("statusRunningPillFmt", { n: runningTotal });
+        $("statRunningMeta").textContent = `${rt.primaryRunning ? t("statusPrimaryOn") : t("statusPrimaryOff")} · ${t("statusSecRunningFmt", { run: runSec, total: totalSec })}`;
+
+        // Proxy pill
+        const ep = det.proxyEndpoint;
+        if (ep && ep.port) {
+          $("statProxyPill").className = "pill " + (ep.reachable ? "ok" : "warn");
+          $("statProxyPill").textContent = ep.reachable ? t("statusProxyOk") : t("statusProxyOff");
+          $("statProxyMeta").textContent = `${ep.type}://${ep.host}:${ep.port}` + (det.proxyDll ? ` (${t("statusDllFound", { dll: det.proxyDll })})` : "");
+        } else {
+          $("statProxyPill").className = "pill";
+          $("statProxyPill").textContent = t("statusProxyNone");
+          $("statProxyMeta").textContent = det.proxyDll ? t("statusDllFound", { dll: det.proxyDll }) : t("statusDllNone");
+        }
+
+        // Target app pill (reflects current UI mode & custom paths in real time)
+        const customLauncher = $("customProxyLauncherPath").value.trim();
+        const customExe = $("customExePath").value.trim();
+        const detectedLauncher = (det.resolvedLauncher && det.resolvedLauncher.entryPath)
+          || (Array.isArray(det.proxyLaunchers) && det.proxyLaunchers[0] && det.proxyLaunchers[0].path)
+          || "";
+        const detectedExe = det.resolvedExe
+          || (Array.isArray(det.executables) && det.executables[0])
+          || "";
+
+        let activeTarget = "";
+        if (state.launchMode === "standard") {
+          activeTarget = customExe || detectedExe;
+        } else if (state.launchMode === "proxy") {
+          activeTarget = customLauncher || detectedLauncher;
+        } else {
+          activeTarget = customLauncher || detectedLauncher || customExe || detectedExe;
+        }
+
+        if (activeTarget) {
+          const parts = activeTarget.split(/[\\/]/);
+          $("statAppPill").textContent = parts[parts.length - 1];
+          $("statAppPill").title = activeTarget;
+          $("statAppPath").textContent = activeTarget;
+        } else {
+          $("statAppPill").textContent = t("statusNotFound");
+          $("statAppPill").title = "";
+          $("statAppPath").textContent = "-";
+        }
+
+        // Detected proxy launchers chips
+        const lWrap = $("detectedLaunchersWrap");
+        lWrap.innerHTML = "";
+        if (Array.isArray(det.proxyLaunchers) && det.proxyLaunchers.length > 0) {
+          lWrap.style.display = "flex";
+          const lbl = document.createElement("span");
+          lbl.className = "hint";
+          lbl.textContent = t("detectedLaunchersLabel");
+          lWrap.appendChild(lbl);
+          det.proxyLaunchers.forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn";
+            btn.title = item.path;
+            btn.innerHTML = `<span>${escapeHtml(item.name)}</span>`;
+            btn.addEventListener("click", () => {
+              $("customProxyLauncherPath").value = item.path;
+              if (state.launchMode === "standard") selectMode("proxy", true);
+              setDirty(true);
+            });
+            lWrap.appendChild(btn);
+          });
+        } else {
+          lWrap.style.display = "none";
+        }
+
+        // Detected executables chips
+        const eWrap = $("detectedExesWrap");
+        eWrap.innerHTML = "";
+        if (Array.isArray(det.executables) && det.executables.length > 0) {
+          eWrap.style.display = "flex";
+          const lbl = document.createElement("span");
+          lbl.className = "hint";
+          lbl.textContent = t("detectedExesLabel");
+          eWrap.appendChild(lbl);
+          det.executables.forEach((exePath) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn";
+            btn.title = exePath;
+            btn.innerHTML = `<span class="mono">${escapeHtml(exePath)}</span>`;
+            btn.addEventListener("click", () => {
+              $("customExePath").value = exePath;
+              setDirty(true);
+            });
+            eWrap.appendChild(btn);
+          });
+        } else {
+          eWrap.style.display = "none";
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      async function loadInitialFast() {
+        if (!IS_LIVE) return;
+        try {
+          const fast = await api("GET", "/api/config");
+          if (fast.defaultProfilesRoot) {
+            $("defaultProfilesHint").textContent = t("defaultPathFmt", { path: fast.defaultProfilesRoot });
+          }
+          populateForm(fast.config);
+        } catch (err) {
+          // Fallback to full state
+        }
+        // Load live runtime status & region unlock status in background without blocking UI
+        loadState(true);
+        syncRegionUnlockStatus();
+      }
+
+      async function loadState(preserveForm = false) {
+        if (!IS_LIVE) return;
+        try {
+          const data = await api("GET", "/api/state");
+          state.serverState = data;
+          if (!preserveForm) {
+            populateForm(data.config);
+          }
+          renderLiveStatus(data);
+        } catch (err) {
+          showToast(t("toastError", { msg: err.message }), "err");
+        }
+      }
+
+      async function saveSettings() {
+        const payload = buildConfigPayload();
+        if (!IS_LIVE) {
+          exportJsonFile(payload);
+          setDirty(false);
+          return true;
+        }
+        try {
+          const data = await api("POST", "/api/config", payload);
+          state.serverState = data;
+          renderLiveStatus(data);
+          setDirty(false);
+          showToast(t("toastSaved"), "ok");
+          return true;
+        } catch (err) {
+          showToast(t("toastError", { msg: err.message }), "err");
+          return false;
+        }
+      }
+
+      function exportJsonFile(payload) {
+        const out = {
+          _guide: "Edit via Open-Settings.bat (visual UI) or directly in this file. Total windows = (launchPrimary ? 1 : 0) + secondaryCount.",
+          ...payload
+        };
+        const blob = new Blob([JSON.stringify(out, null, 2) + "\r\n"], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "antigravity-multi.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(t("toastExported"), "ok");
+      }
+
+      async function runBrowse(kind, targetInputId) {
+        try {
+          const current = $(targetInputId).value.trim();
+          const res = await api("POST", "/api/browse", { kind, initialPath: current });
+          if (!res.cancelled && res.path) {
+            $(targetInputId).value = res.path;
+            setDirty(true);
+          }
+        } catch (err) {
+          showToast(t("toastError", { msg: err.message }), "err");
+        }
+      }
+
+      function updateRegionPill(res) {
+        const pill = $("regionStatusPill");
+        const box = $("regionResultBox");
+        pill.style.display = "inline-flex";
+        box.textContent = `[${res.status}] ${res.path || ""}\n${res.message || ""}`.trim();
+        const map = {
+          AlreadyPatched: ["ok", t("ruAlreadyPatched")],
+          Patched: ["ok", t("ruPatched")],
+          Restored: ["info", t("ruRestored")],
+          NoBackup: ["", t("ruReady")],
+          DryRunReady: ["", t("ruReady")],
+          SkippedInUse: ["warn", t("ruInUse")],
+          NotFound: ["err", t("ruNotFound")]
+        };
+        const [cls, label] = map[res.status] || ["err", t("ruError")];
+        pill.className = "pill live-only" + (cls ? " " + cls : "");
+        pill.textContent = label;
+      }
+
+      async function syncRegionUnlockStatus() {
+        if (!IS_LIVE) return;
+        const pill = $("regionStatusPill");
+        pill.style.display = "inline-flex";
+        pill.textContent = "...";
+        pill.className = "pill live-only";
+        try {
+          const res = await api("POST", "/api/region-unlock", {
+            action: "status",
+            targetPath: $("customExePath").value.trim()
+          });
+          updateRegionPill(res);
+          if (res.status === "AlreadyPatched") {
+            $("autoRegionUnlock").checked = true;
+          } else if (res.status === "DryRunReady") {
+            $("autoRegionUnlock").checked = false;
+          }
+        } catch (err) {
+          pill.className = "pill live-only err";
+          pill.textContent = t("ruError");
+          $("regionResultBox").textContent = err.message;
+        }
+      }
+
+      async function toggleRegionUnlockLive(wantEnabled) {
+        const toggle = $("autoRegionUnlock");
+        const pill = $("regionStatusPill");
+        toggle.disabled = true;
+        pill.style.display = "inline-flex";
+        pill.textContent = "...";
+        pill.className = "pill live-only";
+        try {
+          const action = wantEnabled ? "patch" : "restore";
+          const res = await api("POST", "/api/region-unlock", {
+            action,
+            targetPath: $("customExePath").value.trim()
+          });
+          updateRegionPill(res);
+
+          if (wantEnabled) {
+            if (res.status === "Patched" || res.status === "AlreadyPatched") {
+              toggle.checked = true;
+              await api("POST", "/api/config", buildConfigPayload());
+              showToast(t("toastRegionOn"), "ok");
+            } else if (res.status === "SkippedInUse") {
+              toggle.checked = false;
+              showToast(t("toastRegionInUse"), "warn");
+            } else {
+              toggle.checked = false;
+              showToast(t("toastError", { msg: res.message || res.status }), "err");
+            }
+          } else {
+            if (res.status === "Restored" || res.status === "NoBackup") {
+              toggle.checked = false;
+              await api("POST", "/api/config", buildConfigPayload());
+              showToast(res.status === "Restored" ? t("toastRegionOff") : t("toastRegionOffNoBak"), "ok");
+            } else if (res.status === "SkippedInUse") {
+              toggle.checked = true;
+              showToast(t("toastRegionInUse"), "warn");
+            } else {
+              toggle.checked = true;
+              showToast(t("toastError", { msg: res.message || res.status }), "err");
+            }
+          }
+        } catch (err) {
+          toggle.checked = !wantEnabled;
+          pill.className = "pill live-only err";
+          pill.textContent = t("ruError");
+          $("regionResultBox").textContent = err.message;
+          showToast(t("toastError", { msg: err.message }), "err");
+        } finally {
+          toggle.disabled = false;
+        }
+      }
+
+      async function loadLogs() {
+        try {
+          const res = await api("GET", "/api/logs");
+          $("logPathLabel").textContent = res.logPath || "";
+          $("logView").textContent = (res.lines && res.lines.length > 0) ? res.lines.join("\n") : t("logEmpty");
+          $("logView").scrollTop = $("logView").scrollHeight;
+        } catch (err) {
+          showToast(t("toastError", { msg: err.message }), "err");
+        }
+      }
+
+      // Disclosure toggles
+      document.querySelectorAll(".disclosure-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panel = $(btn.dataset.target);
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!expanded));
+          panel.classList.toggle("open", !expanded);
+        });
+      });
+
+      $("toggleStatusDetailsBtn").addEventListener("click", () => {
+        const el = $("statusDetails");
+        const open = el.classList.toggle("open");
+        $("toggleStatusDetailsBtn").setAttribute("aria-expanded", String(open));
+      });
+
+      $("regionStatusPill").addEventListener("click", () => {
+        $("regionResultBox").classList.toggle("show");
+      });
+
+      // Wire events
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
+      });
+
+      $("themeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      document.querySelectorAll(".seg-btn").forEach((card) => {
+        card.addEventListener("click", () => selectMode(card.dataset.mode, true));
+      });
+
+      $("decCountBtn").addEventListener("click", () => {
+        const v = Math.max(0, (parseInt($("secondaryCount").value, 10) || 0) - 1);
+        $("secondaryCount").value = v;
+        renderLaunchPreview();
+        setDirty(true);
+      });
+      $("incCountBtn").addEventListener("click", () => {
+        const v = Math.min(50, (parseInt($("secondaryCount").value, 10) || 0) + 1);
+        $("secondaryCount").value = v;
+        renderLaunchPreview();
+        setDirty(true);
+      });
+      document.querySelectorAll(".preset-count").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("secondaryCount").value = btn.dataset.count;
+          renderLaunchPreview();
+          setDirty(true);
+        });
+      });
+
+      $("profileTagInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === ",") {
+          e.preventDefault();
+          const val = e.target.value.replace(/,/g, "").trim();
+          if (val && !state.customProfiles.includes(val)) {
+            state.customProfiles.push(val);
+            renderProfileTags();
+            renderLaunchPreview();
+            setDirty(true);
+          }
+          e.target.value = "";
+        } else if (e.key === "Backspace" && !e.target.value && state.customProfiles.length > 0) {
+          state.customProfiles.pop();
+          renderProfileTags();
+          renderLaunchPreview();
+          setDirty(true);
+        }
+      });
+
+      ["launchPrimary", "secondaryCount", "profilePrefix", "profileStartIndex", "profilesRoot",
+        "customProxyLauncherPath", "customExePath", "expectedProxyPort", "noCredentialBypass",
+        "skipProxyPortCheck"].forEach((id) => {
+        const el = $(id);
+        const onChange = () => {
+          renderLaunchPreview();
+          if (state.serverState && (id === "customProxyLauncherPath" || id === "customExePath")) {
+            renderLiveStatus(state.serverState);
+          }
+          setDirty(true);
+        };
+        el.addEventListener("input", onChange);
+        el.addEventListener("change", onChange);
+      });
+
+      $("autoRegionUnlock").addEventListener("change", (e) => {
+        if (IS_LIVE) {
+          toggleRegionUnlockLive(e.target.checked);
+        } else {
+          setDirty(true);
+        }
+      });
+
+      $("clearLauncherBtn").addEventListener("click", () => { $("customProxyLauncherPath").value = ""; setDirty(true); });
+      $("clearExeBtn").addEventListener("click", () => { $("customExePath").value = ""; setDirty(true); });
+
+      $("browseLauncherBtn").addEventListener("click", () => runBrowse("launcher", "customProxyLauncherPath"));
+      $("browseExeBtn").addEventListener("click", () => runBrowse("exe", "customExePath"));
+      $("browseFolderBtn").addEventListener("click", () => runBrowse("folder", "profilesRoot"));
+
+      $("openProfilesBtn").addEventListener("click", () => api("POST", "/api/open-folder", { kind: "profiles" }).catch((e) => showToast(t("toastError", { msg: e.message }), "err")));
+      $("openConfigDirBtn").addEventListener("click", () => api("POST", "/api/open-folder", { kind: "config" }).catch((e) => showToast(t("toastError", { msg: e.message }), "err")));
+
+      $("createLauncherLnkBtn").addEventListener("click", async () => {
+        try {
+          const res = await api("POST", "/api/shortcut", { target: "launcher" });
+          showToast(t("toastLnkCreated", { path: res.path }), "ok");
+        } catch (err) {
+          showToast(t("toastError", { msg: err.message }), "err");
+        }
+      });
+      $("createSettingsLnkBtn").addEventListener("click", async () => {
+        try {
+          const res = await api("POST", "/api/shortcut", { target: "settings" });
+          showToast(t("toastLnkCreated", { path: res.path }), "ok");
+        } catch (err) {
+          showToast(t("toastError", { msg: err.message }), "err");
+        }
+      });
+
+      $("toggleLogsBtn").addEventListener("click", () => {
+        state.logsVisible = !state.logsVisible;
+        $("logsContainer").style.display = state.logsVisible ? "flex" : "none";
+        $("toggleLogsBtn").textContent = state.logsVisible ? t("btnHideLogs") : t("btnShowLogs");
+        if (state.logsVisible) loadLogs();
+      });
+      $("refreshLogsBtn").addEventListener("click", loadLogs);
+      $("refreshBtn").addEventListener("click", () => loadState(true));
+
+      $("saveBtn").addEventListener("click", saveSettings);
+      $("saveLaunchBtn").addEventListener("click", async () => {
+        const ok = await saveSettings();
+        if (!ok) return;
+        try {
+          await api("POST", "/api/launch");
+          showToast(t("toastLaunched"), "ok");
+          setTimeout(() => loadState(true), 3500);
+        } catch (err) {
+          showToast(t("toastError", { msg: err.message }), "err");
+        }
+      });
+
+      // Offline JSON import/export
+      $("exportJsonBtn").addEventListener("click", () => exportJsonFile(buildConfigPayload()));
+      $("importJsonBtn").addEventListener("click", () => $("importJsonInput").click());
+      $("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            populateForm(parsed);
+            showToast(t("toastImported"), "ok");
+          } catch (err) {
+            showToast(t("toastError", { msg: err.message }), "err");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Init
+      initTheme();
+      if (!IS_LIVE) {
+        $("connDot").className = "dot offline";
+        $("offlineBanner").classList.add("show");
+        document.querySelectorAll(".live-only").forEach((el) => (el.style.display = "none"));
+        applyLanguage(state.lang, false);
+        selectMode("auto", false);
+        renderLaunchPreview();
+        updateCustomDots();
+      } else {
+        $("connDot").className = "dot live";
+        applyLanguage(state.lang, false);
+        loadInitialFast();
+        setInterval(() => {
+          api("POST", "/api/ping").catch(() => {});
+        }, 60000);
+      }
+    })();
+  </script>
+</body>
+</html>

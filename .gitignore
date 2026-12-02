@@ -1,0 +1,69 @@
+# Logs & temporary files
+*.log
+*.log.*
+*.tmp
+*.bak
+*.orig
+*.hakimi.bak
+*.hakimi_tmp_*
+*.dmp
+*.crash
+
+# Secrets, tokens & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*secret*
+*token*
+*credential*
+
+# Local user config overrides & proxy configs (prevent leaking local paths/ports)
+*.local.json
+*.user.json
+config/*.local.json
+proxy.json
+proxy-config.json
+*.pac
+*.lnk
+
+# Local user runtime data, browser/account profiles & databases
+profiles/
+Antigravity_Profiles/
+UserData/
+Cache/
+Code Cache/
+GPUCache/
+Local Storage/
+Session Storage/
+Cookies*
+*.sqlite
+*.sqlite3
+*.db
+
+# Build & release artifacts
+dist/
+build/
+release/
+*.zip
+*.7z
+
+# Windows Explorer & OS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor / IDE / Agent local settings
+.vscode/
+.idea/
+.cursor/
+.claude/
+.antigravity/
+*.swp
+*.swo

@@ -1,0 +1,120 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: meta
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            "${{ inputs.tag }}".Trim()
+          } else {
+            "${{ github.ref_name }}".Trim()
+          }
+          if ($tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+([\-+][0-9A-Za-z\.\-]+)?$') {
+            throw "Invalid release tag '$tag'. Expected SemVer format like v1.0.0."
+          }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Validate PowerShell scripts and config
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $psFiles = Get-ChildItem -Path "scripts" -Filter "*.ps1"
+          if ($psFiles.Count -eq 0) { throw "No .ps1 files found under scripts/." }
+
+          foreach ($f in $psFiles) {
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              throw "PowerShell syntax error in $($f.Name): $($errors[0].Message)"
+            }
+            $nonAscii = ([System.IO.File]::ReadAllBytes($f.FullName) | Where-Object { $_ -gt 127 }).Count
+            if ($nonAscii -gt 0) {
+              throw "Non-ASCII bytes ($nonAscii) detected in $($f.Name). Keep .ps1 pure ASCII for PS 5.1 compatibility."
+            }
+            Write-Host "OK: $($f.Name)"
+          }
+
+          $cfg = Get-Content -LiteralPath "config\antigravity-multi.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ($null -eq $cfg) { throw "config/antigravity-multi.json is empty." }
+
+          foreach ($req in @("Open-Settings.bat", "Launch-Multi.bat", "ui\index.html", "LICENSE")) {
+            if (-not (Test-Path -LiteralPath $req -PathType Leaf)) {
+              throw "Missing required file: $req"
+            }
+          }
+          Write-Host "All validation checks passed."
+
+      - name: Package clean Windows ZIP and SHA256SUMS
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $stageRoot = "dist\stage\agy-win-tools"
+          $zipName = "agy-win-tools-$tag-win.zip"
+          $zipPath = "dist\$zipName"
+
+          New-Item -ItemType Directory -Force -Path $stageRoot | Out-Null
+
+          $itemsToCopy = @(
+            "Open-Settings.bat",
+            "Launch-Multi.bat",
+            "config",
+            "scripts",
+            "ui",
+            "README.md",
+            "README.ru.md",
+            "README.en.md",
+            "SECURITY.md",
+            "LICENSE"
+          )
+          foreach ($item in $itemsToCopy) {
+            if (Test-Path -LiteralPath $item) {
+              Copy-Item -LiteralPath $item -Destination $stageRoot -Recurse -Force
+            }
+          }
+
+          Compress-Archive -Path $stageRoot -DestinationPath $zipPath -CompressionLevel Optimal -Force
+
+          $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $zipName`n" | Set-Content -LiteralPath "dist\SHA256SUMS.txt" -NoNewline -Encoding utf8
+          Write-Host "Packaged: $zipPath ($hash)"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $zipPath = "dist\agy-win-tools-$tag-win.zip"
+          $sumPath = "dist\SHA256SUMS.txt"
+
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zipPath $sumPath --clobber
+          } else {
+            gh release create $tag $zipPath $sumPath `
+              --title "Antigravity Win Tools $tag" `
+              --generate-notes
+          }
